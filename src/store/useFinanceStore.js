@@ -7,13 +7,14 @@ export const useFinanceStore = create(
     (set, get) => ({
       transactions: [],
       debtors: [],
+      hasInitializedFinance: false,
       incomeCategories: ['Mesada', 'RedCumbre', 'RedGrange', 'Clase Externa', 'Otro'],
       expenseCategories: ['Comida', 'Transporte', 'Salidas', 'Deporte', 'Ropa', 'Tecnología', 'Regalos', 'Viajes', 'Otro'],
       
       // Initialize with fixed defaults if empty
       initDefaults: () => {
-        const { transactions } = get();
-        if (transactions.length === 0) {
+        const { hasInitializedFinance } = get();
+        if (!hasInitializedFinance) {
           const today = new Date().toISOString();
           set({
             transactions: [
@@ -33,7 +34,8 @@ export const useFinanceStore = create(
                 note: 'Suscripción Claude',
                 date: today
               }
-            ]
+            ],
+            hasInitializedFinance: true
           })
         }
       },
